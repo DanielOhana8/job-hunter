@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime state & generated POCs
+*.db
+*.db-wal
+*.db-shm
+*.session
+*.session-journal
+fb_profile/
+jobs/
+logs/
+*.log
+job_hunter_data_dump_*.md

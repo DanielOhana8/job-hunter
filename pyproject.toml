@@ -1,0 +1,47 @@
+[project]
+name = "job-hunter"
+version = "0.1.0"
+description = "Local automated daemon that monitors freelance/bounty boards, builds POCs via agy, validates them in Docker, and notifies via Telegram."
+requires-python = ">=3.12"
+dependencies = [
+    "curl-cffi>=0.10.0",
+    "httpx>=0.28.1",
+    "playwright>=1.66.0",
+    "python-dotenv>=1.0.1",
+    "telethon>=1.46.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "ruff>=0.9.0",
+    "ty>=0.0.1a1",
+]
+
+[project.scripts]
+job-hunter = "src.main:main"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["jobs"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "A",
+    "C4",
+    "PT",
+    "RUF",
+]
+ignore = ["RUF001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
